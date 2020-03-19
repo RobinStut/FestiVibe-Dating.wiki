@@ -1,1 +1,5 @@
 # The Database
+
+The database I use is MongoDB Atlas
+
+> MongoDB is a cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schema. MongoDB is developed by MongoDB Inc. and licensed under the Server Side Public License (SSPL).
