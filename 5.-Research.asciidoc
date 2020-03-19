@@ -2,6 +2,8 @@
 
 Since I need to work a lot with objects and JSON files, It could happen that I need some specific entries out of an object.
 
+**Object example**
+
 ```javascript
 const obj = {
   first: 'henry',
@@ -17,4 +19,17 @@ const obj = {
   }
 };
 
+```
+
+It could happen that I need some nested values like their twitter account and their name in a new object. Normally I would make new variables with those entries, and put them in a new object. After some struggling, I found out that it is possible to do this more easily. 
+
+I found a tutorial of https://wesbos.com/destructuring-objects/[WesBos], in read the article. In this article, he explains how you could easily destructure your objects to reuse this more easily. After some experiments, I got the hang of it and I wished that I knew this earlier.  
+
+```javascript
+// Before
+const twitter = obj.links.social.twitter;
+const facebook = obj.links.social.facebook;
+
+// After
+const { twitter, facebook } = obj.links.social;
 ```
