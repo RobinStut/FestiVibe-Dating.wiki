@@ -1,5 +1,35 @@
-# The Database
-
 The database I use is MongoDB Atlas
 
 > MongoDB is a cross-platform document-oriented database program. Classified as a NoSQL database program, MongoDB uses JSON-like documents with schema. MongoDB is developed by MongoDB Inc. and licensed under the Server Side Public License (SSPL).
+
+
+On every post to the server, your location will be updated. In the future, It will use your session id to update your location. 
+The database collection looks something like this:
+```javascript
+[
+    {
+    "_id": {
+        "$oid": "5e67a500239d946ad68fa647"
+        },
+    "name": “Users name”,
+    "age": “18”,
+    "image": "https://imageUrl.com/images?q=tbn:ANd.png",
+    "location": {
+        "latitude": "52.4144806",
+        "longitude": "5.0219082”,
+        "timestamp”: “1584605942353”
+        },
+    "attendingFestivals": ["5e67978bad68fa6475002398"],
+    "likedUsers": ["5e67a500239dd68fa647946a", ...],
+    "dislikedUsers": ["5dd68fa647946ae67a500239", ...],
+    "matchedUsers": ["5dd68fa647923946ae67a500", ...]
+    }, ...
+]
+
+```
+
+As you can see, the location will be stored under “location”.
+There is also a timestamp object, to give the user feedback in the future to update their outdated location.
+
+I already thought about expanding this with liked, disliked and matched users. As soon as you like someone, the server will know which id you liked. 
+This id will be places under likedUsers. The server also checks if the other user has already liked you or not, in their likedUsers array. If you liked each other, your id’s will be placed in each others matchedUsers array! If not, you will not have a match (yet). You may be thinking, “But why do you also have an dislikedUsers array?”. Well I thought maybe it could be useful in the future to change your opinion on them. Also, when you already have an match, but something is not going as plan, you could be able to dislike them afterwards. In that way, you can block them.
