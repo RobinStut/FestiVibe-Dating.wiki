@@ -1,1 +1,20 @@
 # Research
+
+Since I need to work a lot with objects and JSON files, It could happen that I need some specific entries out of an object.
+
+```javascript
+const wes = {
+  first: 'Wes',
+  last: 'Bos',
+  links: {
+    social: {
+      twitter: 'https://twitter.com/wesbos',
+      facebook: 'https://facebook.com/wesbos.developer',
+    },
+    web: {
+      blog: 'https://wesbos.com'
+    }
+  }
+};
+
+```
